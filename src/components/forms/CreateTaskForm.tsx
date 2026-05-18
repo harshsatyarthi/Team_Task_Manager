@@ -22,7 +22,7 @@ export function CreateTaskForm({
   const [loading, setLoading] = useState(false)
   const [priority, setPriority] = useState('medium')
   const [assignedTo, setAssignedTo] = useState('unassigned')
-  const [parentId, setParentId] = useState('none')
+  const [parentId, setParentId] = useState<string | null>(null)
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -36,7 +36,7 @@ export function CreateTaskForm({
       formData.append('assignedTo', assignedTo)
     }
 
-    if (parentId !== 'none') {
+    if (parentId ) {
       formData.append('parentId', parentId)
     }
 
@@ -50,7 +50,7 @@ export function CreateTaskForm({
         ;(e.target as HTMLFormElement).reset()
         setPriority('medium')
         setAssignedTo('unassigned')
-        setParentId('none')
+        setParentId(null)
       }
     } catch (err) {
       console.error('Failed to create task:', err)
@@ -74,7 +74,10 @@ export function CreateTaskForm({
 
       <div className="space-y-1.5">
         <Label htmlFor="parentId" className="text-[10px] font-black uppercase tracking-widest text-indigo-400">Parent Component (Optional)</Label>
-        <Select value={parentId} onValueChange={setParentId}>
+        <Select
+  value={parentId}
+  onValueChange={(value) => setParentId(value)}
+>
           <SelectTrigger className="h-10 bg-white/5 border-white/10 text-white focus:ring-indigo-500 rounded-lg text-xs">
             <SelectValue placeholder="No Parent (Top Level)" />
           </SelectTrigger>
@@ -92,7 +95,10 @@ export function CreateTaskForm({
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-1.5">
           <Label htmlFor="assignedTo" className="text-[10px] font-black uppercase tracking-widest text-indigo-400">Operator</Label>
-          <Select value={assignedTo} onValueChange={setAssignedTo}>
+          <Select
+  value={assignedTo}
+  onValueChange={(value) => setAssignedTo(value ?? 'unassigned')}
+>
             <SelectTrigger className="h-10 bg-white/5 border-white/10 text-white focus:ring-indigo-500 rounded-lg text-xs">
               <SelectValue placeholder="Assign..." />
             </SelectTrigger>
@@ -109,7 +115,10 @@ export function CreateTaskForm({
 
         <div className="space-y-1.5">
           <Label htmlFor="priority" className="text-[10px] font-black uppercase tracking-widest text-indigo-400">Threat Level</Label>
-          <Select value={priority} onValueChange={setPriority}>
+          <Select
+  value={priority}
+  onValueChange={(value) => setPriority(value ?? 'medium')}
+>
             <SelectTrigger className="h-10 bg-white/5 border-white/10 text-white focus:ring-indigo-500 rounded-lg text-xs">
               <SelectValue />
             </SelectTrigger>
